@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Retail Segmentation &amp; Forecast Dashboard</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+<style>
+body{font-family:Segoe UI,Arial,sans-serif;margin:0;background:#f8fafc;color:#111827}
+header{background:#1e3a8a;color:#fff;padding:18px 28px} h1{margin:0;font-size:22px}
+main{max-width:1200px;margin:auto;padding:20px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.kpi{background:#fff;border-radius:10px;padding:16px;box-shadow:0 1px 4px #0002;text-align:center}
+.kpi b{display:block;font-size:28px;color:#1d4ed8} .kpi span{color:#6b7280}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:14px;margin-top:14px}
+.card{background:#fff;border-radius:10px;padding:10px;box-shadow:0 1px 4px #0002}
+.wide{grid-column:1/-1} h2{margin:26px 0 6px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:14px}
+figure{margin:0;background:#fff;border-radius:10px;padding:10px;box-shadow:0 1px 4px #0002}
+figure img{width:100%} figcaption{text-align:center;color:#6b7280;font-size:13px}
+select{padding:6px;margin:6px}
+</style></head><body>
+<header><h1>Retail Customer Segmentation &amp; Demand Forecasting</h1>
+<div>UK online retailer, Dec 2010 - Mar 2011 (cleaned sample)</div></header>
+<main>
+<div class="kpis"><div class="kpi"><b>$1.47M</b><span>Total sales</span></div><div class="kpi"><b>1,923</b><span>Customers</span></div><div class="kpi"><b>3,992</b><span>Invoices</span></div><div class="kpi"><b>20.7%</b><span>Forecast MAPE</span></div></div>
+<div class="grid">
+ <div class="card"><div id="cust"></div></div>
+ <div class="card"><div id="rev"></div></div>
+ <div class="card"><div id="spend"></div></div>
+ <div class="card"><div id="rec"></div></div>
+ <div class="card wide"><label>Zoom: <select id="zoom">
+  <option value="all">All weeks</option><option value="hist">History only</option>
+  <option value="fc">Forecast only</option></select></label><div id="fc"></div></div>
+</div>
+<h2>Exploratory charts (from the notebook)</h2><div class="gallery"><figure><img src="docs/images/top_products.png" alt="Top 10 products"><figcaption>Top 10 products</figcaption></figure><figure><img src="docs/images/top_countries.png" alt="Top 10 countries"><figcaption>Top 10 countries</figcaption></figure><figure><img src="docs/images/top_customers.png" alt="Top 10 customers"><figcaption>Top 10 customers</figcaption></figure><figure><img src="docs/images/monthly_sales.png" alt="Monthly sales"><figcaption>Monthly sales</figcaption></figure><figure><img src="docs/images/sales_by_day.png" alt="Sales by weekday"><figcaption>Sales by weekday</figcaption></figure><figure><img src="docs/images/elbow.png" alt="Elbow method (k-means)"><figcaption>Elbow method (k-means)</figcaption></figure><figure><img src="docs/images/segments_scatter.png" alt="RFM scatter (original labels)"><figcaption>RFM scatter (original labels)</figcaption></figure><figure><img src="docs/images/forecast_components.png" alt="Forecast components"><figcaption>Forecast components</figcaption></figure></div>
+</main>
+<script>
+const seg=[{"name": "Champions / VIP", "customers": 15, "recency": 13.87, "frequency": 21.4, "spend": 14344.75, "revenue": 215171.25, "color": "#7c3aed"}, {"name": "Loyal high-value", "customers": 194, "recency": 16.76, "frequency": 5.92, "spend": 2365.16, "revenue": 458841.04, "color": "#2563eb"}, {"name": "Recent / occasional", "customers": 1118, "recency": 27.16, "frequency": 1.61, "spend": 511.5, "revenue": 571857.0, "color": "#10b981"}, {"name": "Lost / at-risk", "customers": 596, "recency": 89.0, "frequency": 1.22, "spend": 377.72, "revenue": 225121.12000000002, "color": "#ef4444"}], fc={"ds": ["2010-11-29", "2010-12-06", "2010-12-13", "2010-12-20", "2011-01-03", "2011-01-10", "2011-01-17", "2011-01-24", "2011-01-31", "2011-02-07", "2011-02-14", "2011-02-21", "2011-02-28", "2011-03-07", "2011-03-14", "2011-03-20", "2011-03-27", "2011-04-03", "2011-04-10", "2011-04-17", "2011-04-24", "2011-05-01", "2011-05-08"], "yhat": [111785.30144955, 110004.93082458, 108224.5602055747, 106444.18958151802, 102883.44833623504, 101103.0777155374, 99322.70708898814, 97542.33645694576, 95761.9658303174, 93981.59520642884, 92201.22458173436, 90420.85396546165, 88640.4833445781, 86860.11272369456, 85079.74210281101, 83553.7101420537, 81773.33952117016, 79992.9689002866, 78212.59827940306, 76432.2276585195, 74651.85703763597, 72871.48641675242, 71091.11579586889], "upper": [145108.3261805428, 141296.39039039795, 139891.04454153308, 139040.27104935682, 134579.6011203593, 134413.5466820799, 131744.64572599166, 129811.78804314924, 127367.86037773592, 127716.9087264346, 124997.83703877345, 122219.00812143476, 119153.1950269314, 118185.2444426504, 116854.77044641906, 115772.04194677724, 113091.35651936047, 112755.3557175843, 111704.82205475798, 109743.51295926576, 107061.92151978276, 106232.69837261723, 101805.57974175551], "lower": [78552.68051126138, 76024.57597214094, 77079.38211225223, 75334.92807106471, 68824.17025155106, 67180.12752499046, 67961.63850060965, 64846.804541499245, 61949.32982822876, 62266.27451272256, 59580.951056425045, 56392.72191825257, 57086.186778314426, 55394.514289547886, 52839.13766636427, 50029.35215619186, 47025.8461911617, 47509.74709299528, 46254.99497990036, 43609.33329658922, 42510.0876269798, 41102.88808471055, 36599.46692534688]}, nfit=15;
+const names=seg.map(s=>s.name), cols=seg.map(s=>s.color);
+const lay=(t)=>({title:t,margin:{t:40,l:130,r:20,b:40},height:320});
+Plotly.newPlot('cust',[{type:'bar',orientation:'h',y:names,x:seg.map(s=>s.customers),marker:{color:cols}}],lay('Customers per segment'));
+Plotly.newPlot('rev',[{type:'pie',hole:.5,labels:names,values:seg.map(s=>s.revenue),marker:{colors:cols}}],{title:'Revenue share',height:320,margin:{t:40}});
+Plotly.newPlot('spend',[{type:'bar',orientation:'h',y:names,x:seg.map(s=>s.spend),marker:{color:cols}}],{...lay('Avg spend per customer ($, log)'),xaxis:{type:'log'}});
+Plotly.newPlot('rec',[{type:'bar',orientation:'h',y:names,x:seg.map(s=>s.recency),marker:{color:cols}}],lay('Avg days since last purchase'));
+function draw(mode){
+ let a=0,b=fc.ds.length; if(mode==='hist') b=nfit; if(mode==='fc') a=nfit-1;
+ const ds=fc.ds.slice(a,b);
+ Plotly.newPlot('fc',[
+  {x:ds,y:fc.upper.slice(a,b),mode:'lines',line:{width:0},showlegend:false},
+  {x:ds,y:fc.lower.slice(a,b),mode:'lines',fill:'tonexty',fillcolor:'rgba(147,197,253,.35)',line:{width:0},name:'Confidence interval'},
+  {x:fc.ds.slice(0,nfit),y:fc.yhat.slice(0,nfit),mode:'lines+markers',name:'Fitted',line:{color:'#1d4ed8'},visible:mode==='fc'?'legendonly':true},
+  {x:fc.ds.slice(nfit-1),y:fc.yhat.slice(nfit-1),mode:'lines+markers',name:'Forecast',line:{color:'#ea580c',dash:'dash'},visible:mode==='hist'?'legendonly':true}
+ ],{title:'Weekly sales forecast (Prophet)',hovermode:'x unified',template:'plotly_white',height:420,yaxis:{title:'Weekly sales ($)'}});
+}
+draw('all'); document.getElementById('zoom').onchange=e=>draw(e.target.value);
+</script></body></html>
